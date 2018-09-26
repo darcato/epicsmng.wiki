@@ -52,7 +52,7 @@ Now the standard epics folder are present.
 This describes the modules required by the IOC and their version. For example, if the application needs to use comunicate via strings (using streamdevice), the file may look like:
 
 ```
-base = R3.15.5
+base = R3.15.4
 asyn = R4-33
 streamdevice = 2.8.3
 ```
