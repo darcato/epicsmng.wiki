@@ -34,3 +34,63 @@ cd epicsmng
 sudo sh install.sh
 ```
 
+## 4 - Create the epics IOC
+
+This is the IOC which will contain your application, here it will be called ``myioc``. This is a common epics procedure and will use the ``makeBaseApp.pl`` command installed with the base.
+
+```
+mkdir myioc
+cd myioc
+makeBaseApp.pl -t ioc myioc
+makeBaseApp.pl -i -t ioc myioc
+```
+
+Now the standard epics folder are present.
+
+## 5 - Create the epicsmng configuration file
+
+This describes the modules required by the IOC and their version. For example, if the application needs to use comunicate via strings (using streamdevice), the file may look like:
+
+```
+base = R3.15.5
+asyn = R4-33
+streamdevice = 2.8.3
+```
+
+Each line represent a module and its version. The version has to be found in the git repository of the module as it is the git tag used to create the release. If you don't know the exact string of the version, try one and if epicsmng does not recognize it, it will print some examples of accepted versions for that module.
+
+## 6 - Build modules
+
+Save the configuration file as ``myconf.conf`` on the ``myioc`` directory and from there run:
+
+```
+epicsmng makemodules -j5 -v myconf.conf
+```
+
+This will download and build the specified modules. They will be installed in ``myioc/modules/myconf/``. Now each IOC has its modules built inside, so that different IOC on the same system can use different versions of the modules. The source code instead is shared.
+
+The ``-j5`` option enables 5 threads for the compilations, while the ``-v`` option enable verbose mode. They are optional.
+
+## 7 - Configure the IOC to use the modules
+
+Now the IOC has to be configured to look for its libraries and dbd files inside the folders of the modules:
+
+```
+epicsmng configureioc myconf.conf
+```
+
+## 8 - Build the ioc
+
+```
+make distclean
+make
+```
+
+## 9 - Run it!
+
+```
+cd iocboot/myioc
+./st.cmd
+```
+
+Now you can start to personalize it!
