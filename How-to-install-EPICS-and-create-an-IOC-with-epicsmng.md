@@ -90,6 +90,7 @@ make
 
 ```
 cd iocboot/myioc
+chmod +x st.cmd
 ./st.cmd
 ```
 
