@@ -31,7 +31,7 @@ This will download the software, unpack it and build it in ``/opt/epics/base-3.1
 ```
 git clone https://github.com/darcato/epicsmng.git
 cd epicsmng
-sudo sh install.sh
+sh install.sh
 ```
 
 ## 4 - Create the epics IOC
