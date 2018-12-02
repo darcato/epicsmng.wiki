@@ -45,7 +45,7 @@ makeBaseApp.pl -t ioc myioc
 makeBaseApp.pl -i -t ioc myioc
 ```
 
-Now the standard epics folder are present.
+Now the standard epics folders are present.
 
 ## 5 - Create the epicsmng configuration file
 
